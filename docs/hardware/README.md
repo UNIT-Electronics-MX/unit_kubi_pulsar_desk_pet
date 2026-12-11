@@ -17,7 +17,16 @@
 | DevLab QWIIC Expander | Multi-device expansion interface |
 | OLED SSD1306 Display | Display used for emotions and animations |
 | LiPo Battery 3.7V | Portable rechargeable power source |
+| M1.2x4 screws (x2) | Fasten the OLED display to the DisplayHolder |
+| M2x5 screws (x4) | Fasten the BMI270 (x2) and the Pulsar (x2) |
+| Phillips precision screwdriver | Tighten the M1.2x4 and M2x5 screws |
 
+
+# Mechanics
+
+STL files are in [`mechanics`](mechanics): `MainBody` (Front, Back, MergePiece) plus one folder per variant (`KubiBasic`, `KubiBuzzer`, `KubiRTC`) with its BatteryHolder, DisplayHolder and SensorHolder. Overall dimensions of the assembled Kubi: 70.9 x 56.5 x 70.0 mm.
+
+> **DisplayHolder update:** the display is secured with two M1.2x4 screws; it no longer relies on melted printed pins. All variants (`KubiBasic`, `KubiBuzzer`, `KubiRTC`) use the same screw-mounted `DisplayHolder.stl`.
 
 # Software Support
 

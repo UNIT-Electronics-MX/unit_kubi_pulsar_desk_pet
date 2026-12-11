@@ -1,488 +1,528 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardware Documentation </title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #ffffff; }
-        .file-icon { margin-right: 8px; }
-        .folder-icon { color: #666666; }
-        .file-item { margin: 2px 0; padding: 6px; border-bottom: 1px solid #e0e0e0; }
-        .file-item:hover { background-color: #f5f5f5; }
-        .file-size { color: #666666; font-size: 0.9em; }
-        .file-date { color: #666666; font-size: 0.85em; }
-        .preview-modal img { max-width: 100%; height: auto; }
-        .tree-item { margin-left: 20px; }
-        .stats-card { background-color: #f8f9fa; color: #333333; border: 1px solid #dee2e6; }
-        .type-badge { font-size: 0.75em; }
-        .pdf-viewer { width: 100%; height: 600px; border: none; }
-        .file-link { text-decoration: none; color: #333333; }
-        .file-link:hover { color: #0066cc; }
-        .navbar { background-color: #ffffff !important; border-bottom: 1px solid #dee2e6; }
-        .navbar-brand { color: #333333 !important; }
-        .navbar-text { color: #666666 !important; }
-        .card { border: 1px solid #dee2e6; box-shadow: none; }
-        .card-header { background-color: #f8f9fa; border-bottom: 1px solid #dee2e6; }
-        .btn { border-radius: 3px; }
-        h1, h2, h3, h4, h5 { color: #333333; }
-    </style>
+  <base href="hardware/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KUBI DESK PET hardware documentation and downloads">
+  <title>KUBI DESK PET | Hardware Resources</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #dfe3e8;
+      --brand: #e53b2c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-content, main {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .header-content { padding: 28px 0; }
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--brand);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .subtitle { margin: 5px 0 0; color: var(--muted); }
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .summary strong { color: var(--ink); }
+    main { padding: 24px 0 48px; }
+    .toolbar { margin-bottom: 24px; }
+    .search {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      font: inherit;
+    }
+    .search:focus { outline: 2px solid #f6c4bf; border-color: var(--brand); }
+    .resource-section { margin-top: 24px; }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-heading h2 { margin: 0 0 7px; font-size: 1.05rem; }
+    .section-heading span { color: var(--muted); font-size: .85rem; }
+    .resource-list { border-top: 1px solid var(--line); }
+    .resource-item {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 8px;
+      border: 1px solid var(--line);
+      border-top: 0;
+    }
+    .file-meta { display: grid; gap: 4px; text-align: center; }
+    .file-type {
+      color: var(--brand);
+      font-size: .78rem;
+    }
+    .file-size { color: var(--muted); font-size: .78rem; }
+    .resource-details { min-width: 0; }
+    .resource-item h3 { margin: 0; font-size: 1rem; }
+    .resource-item p {
+      display: inline;
+      margin: 0 8px 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .resource-item code {
+      display: block;
+      overflow: hidden;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .7rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .actions { display: flex; gap: 6px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: .8rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .button:hover { border-color: #aeb4bd; }
+    .button.primary { color: #fff; border-color: var(--brand); background: var(--brand); }
+    .empty-state { display: none; padding: 32px 0; color: var(--muted); text-align: center; }
+    footer { padding: 24px 16px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .82rem; }
+    [hidden] { display: none !important; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 680px) {
+      .resource-item { grid-template-columns: 52px minmax(0, 1fr); }
+      .actions { grid-column: 1 / -1; padding-left: 68px; }
+    }
+  </style>
 </head>
 <body>
-    <nav class="navbar navbar-light bg-light">
-        <div class="container-fluid">
-            <span class="navbar-brand mb-0 h1">
-                Hardware Documentation
-            </span>
-            <span class="navbar-text">
-                Generado: 2026-06-26 21:28:55
-            </span>
-        </div>
-    </nav>
-
-    <div class="container-fluid mt-4">
-        <div class="row">
-            <div class="col-12">
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0">Resumen de Archivos</h5>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-3">
-                                <strong>Total de Archivos:</strong> 17
-                            </div>
-                            <div class="col-md-3">
-                                <strong>Imágenes:</strong> 3
-                            </div>
-                            <div class="col-md-3">
-                                <strong>Documentos:</strong> 1
-                            </div>
-                            <div class="col-md-3">
-                                <strong>Tamaño Total:</strong> 3.1 MB
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">
-                            Archivos de Hardware
-                        </h5>
-                    </div>
-                    <div class="card-body">
-                        
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark-text file-icon"></i>
-                        <a href="hardware/README.md" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">README.md</a>
-                        <span class="badge bg-primary type-badge me-2">document</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">1.5 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>resources</strong>
-                    </div>
-                    <div id="resources" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark-image file-icon"></i>
-                        <a style="cursor: pointer;" onclick="previewImage('hardware/resources/kubi.png', 'kubi.png')" title="Click para vista previa - Ctrl+Click para abrir en nueva pestaña" oncontextmenu="window.open('hardware/resources/kubi.png', '_blank'); return false;" class="file-link me-2">kubi.png</a>
-                        <span class="badge bg-success type-badge me-2">image</span>
-                        
-                    <small class="ms-2">
-                        <a href="#" onclick="previewImage('hardware/resources/kubi.png', 'kubi.png')" title="Vista previa">ver</a> |
-                        <a href="hardware/resources/kubi.png" target="_blank" title="Abrir en nueva pestaña">abrir</a>
-                    </small>
-                    
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">1.4 MB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark-image file-icon"></i>
-                        <a style="cursor: pointer;" onclick="previewImage('hardware/resources/Schematics_icon.jpg', 'Schematics_icon.jpg')" title="Click para vista previa - Ctrl+Click para abrir en nueva pestaña" oncontextmenu="window.open('hardware/resources/Schematics_icon.jpg', '_blank'); return false;" class="file-link me-2">Schematics_icon.jpg</a>
-                        <span class="badge bg-success type-badge me-2">image</span>
-                        
-                    <small class="ms-2">
-                        <a href="#" onclick="previewImage('hardware/resources/Schematics_icon.jpg', 'Schematics_icon.jpg')" title="Vista previa">ver</a> |
-                        <a href="hardware/resources/Schematics_icon.jpg" target="_blank" title="Abrir en nueva pestaña">abrir</a>
-                    </small>
-                    
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">142.0 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark-image file-icon"></i>
-                        <a style="cursor: pointer;" onclick="previewImage('hardware/resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg', 'AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg')" title="Click para vista previa - Ctrl+Click para abrir en nueva pestaña" oncontextmenu="window.open('hardware/resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg', '_blank'); return false;" class="file-link me-2">AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg</a>
-                        <span class="badge bg-success type-badge me-2">image</span>
-                        
-                    <small class="ms-2">
-                        <a href="#" onclick="previewImage('hardware/resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg', 'AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg')" title="Vista previa">ver</a> |
-                        <a href="hardware/resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg" target="_blank" title="Abrir en nueva pestaña">abrir</a>
-                    </small>
-                    
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">84.5 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>mechanics</strong>
-                    </div>
-                    <div id="mechanics" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/.gitkeep" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">.gitkeep</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">0 B</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>KubiBuzzer</strong>
-                    </div>
-                    <div id="mechanics_KubiBuzzer" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBuzzer/DisplayHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">DisplayHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">128.6 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBuzzer/SensorHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">SensorHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">47.7 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBuzzer/BatteryHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">BatteryHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">33.1 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>KubiBasic</strong>
-                    </div>
-                    <div id="mechanics_KubiBasic" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBasic/DisplayHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">DisplayHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">133.9 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBasic/SensorHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">SensorHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">26.3 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiBasic/BatteryHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">BatteryHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">33.1 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>MainBody</strong>
-                    </div>
-                    <div id="mechanics_MainBody" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/MainBody/MergePiece.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">MergePiece.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">28.2 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/MainBody/Front.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">Front.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">597.1 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/MainBody/Back.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">Back.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">281.1 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                <div class="tree-item">
-                    <div class="d-flex align-items-center file-item" style="cursor: pointer;" onclick="toggleFolder(this)">
-                        <i class="bi bi-chevron-down folder-toggle"></i>
-                        <i class="bi bi-folder-fill folder-icon file-icon"></i>
-                        <strong>KubiRTC</strong>
-                    </div>
-                    <div id="mechanics_KubiRTC" class="ms-3">
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiRTC/DisplayHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">DisplayHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">128.6 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiRTC/SensorHolderRTC.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">SensorHolderRTC.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">38.4 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                <div class="d-flex align-items-center justify-content-between file-item">
-                    <div class="d-flex align-items-center flex-grow-1">
-                        <i class="bi bi-file-earmark file-icon"></i>
-                        <a href="hardware/mechanics/KubiRTC/BatteryHolder.stl" target="_blank" title="Abrir archivo en nueva pestaña" class="file-link me-2">BatteryHolder.stl</a>
-                        <span class="badge bg-secondary type-badge me-2">other</span>
-                        
-                    </div>
-                    <div class="text-end ms-3">
-                        <small class="file-size d-block">33.1 KB</small>
-                        <small class="file-date">2026-06-26 21:28:39</small>
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-                
-                    </div>
-                </div>
-            </div>
-        </div>
+  <header class="site-header">
+    <div class="header-content">
+      <p class="eyebrow">UNIT Electronics · DevLab</p>
+      <h1>KUBI DESK PET</h1>
+      <p class="subtitle">Direct links to hardware documentation and product files for use in external platforms.</p>
+      <div class="summary" aria-label="Resource summary">
+        <span><strong>19</strong> files</span>
+        <span><strong>2</strong> images</span>
+        <span><strong>8</strong> formats</span>
+        <span><strong>13.0 MB</strong> total</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <label for="resource-search" class="visually-hidden">Search hardware resources</label>
+      <input id="resource-search" class="search" type="search" placeholder="Search hardware resources…" autocomplete="off">
     </div>
 
-    <!-- Modal para previsualizar imágenes -->
-    <div class="modal fade" id="imageModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="imageModalLabel">Vista Previa de Imagen</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <img id="modalImage" src="" alt="Vista previa" class="img-fluid">
-                </div>
-                <div class="modal-footer">
-                    <a id="imageDirectLink" href="" target="_blank" class="btn btn-primary">
-                        <i class="bi bi-box-arrow-up-right"></i> Abrir en nueva pestaña
-                    </a>
-                </div>
-            </div>
+      <section class="resource-section">
+        <div class="section-heading">
+          <h2>Product documents</h2>
+          <span>3 files</span>
         </div>
-    </div>
+        <div class="resource-list">
+        <article class="resource-item" data-search="product reference product-reference/unit_product_reference_v_1_1_0_kubi.docx editable product reference">
+          <div class="file-meta">
+            <strong class="file-type">DOCX</strong>
+            <span class="file-size">2.7 MB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Product Reference</h3>
+            <p>Editable product reference</p>
+            <code title="product-reference/unit_product_reference_v_1_1_0_kubi.docx">product-reference/unit_product_reference_v_1_1_0_kubi.docx</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="product-reference/unit_product_reference_v_1_1_0_kubi.docx">Copy link</button>
+            <a class="button" href="product-reference/unit_product_reference_v_1_1_0_kubi.docx" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-    <!-- Modal para previsualizar PDFs -->
-    <div class="modal fade" id="pdfModal" tabindex="-1">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="pdfModalLabel">Vista Previa de PDF</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body p-0">
-                    <iframe id="pdfViewer" class="pdf-viewer" src=""></iframe>
-                </div>
-                <div class="modal-footer">
-                    <a id="pdfDirectLink" href="" target="_blank" class="btn btn-primary">
-                        <i class="bi bi-box-arrow-up-right"></i> Abrir en nueva pestaña
-                    </a>
-                    <a id="pdfDownloadLink" href="" download class="btn btn-secondary">
-                        <i class="bi bi-download"></i> Descargar
-                    </a>
-                </div>
-            </div>
+        <article class="resource-item" data-search="product reference product-reference/unit_product_reference_v_1_1_0_kubi.html editable product reference">
+          <div class="file-meta">
+            <strong class="file-type">HTML</strong>
+            <span class="file-size">4.6 MB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Product Reference</h3>
+            <p>Editable product reference</p>
+            <code title="product-reference/unit_product_reference_v_1_1_0_kubi.html">product-reference/unit_product_reference_v_1_1_0_kubi.html</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="product-reference/unit_product_reference_v_1_1_0_kubi.html">Copy link</button>
+            <a class="button" href="product-reference/unit_product_reference_v_1_1_0_kubi.html" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="product reference product-reference/unit_product_reference_v_1_1_0_kubi.pdf publication-ready product reference">
+          <div class="file-meta">
+            <strong class="file-type">PDF</strong>
+            <span class="file-size">2.8 MB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Product Reference</h3>
+            <p>Publication-ready product reference</p>
+            <code title="product-reference/unit_product_reference_v_1_1_0_kubi.pdf">product-reference/unit_product_reference_v_1_1_0_kubi.pdf</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="product-reference/unit_product_reference_v_1_1_0_kubi.pdf">Copy link</button>
+            <a class="button" href="product-reference/unit_product_reference_v_1_1_0_kubi.pdf" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
         </div>
-    </div>
+      </section>
+      <section class="resource-section">
+        <div class="section-heading">
+          <h2>CAD and design files</h2>
+          <span>12 files</span>
+        </div>
+        <div class="resource-list">
+        <article class="resource-item" data-search="3d printable model mechanics/kubibasic/batteryholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">33.1 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBasic/BatteryHolder.stl">mechanics/KubiBasic/BatteryHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBasic/BatteryHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBasic/BatteryHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Función para mostrar vista previa de imágenes
-        function previewImage(src, title) {
-            document.getElementById('modalImage').src = src;
-            document.getElementById('imageModalLabel').textContent = title;
-            document.getElementById('imageDirectLink').href = src;
-            new bootstrap.Modal(document.getElementById('imageModal')).show();
-        }
+        <article class="resource-item" data-search="3d printable model mechanics/kubibasic/displayholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">140.7 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBasic/DisplayHolder.stl">mechanics/KubiBasic/DisplayHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBasic/DisplayHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBasic/DisplayHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-        // Función para mostrar vista previa de PDFs
-        function previewPDF(src, title) {
-            document.getElementById('pdfViewer').src = src;
-            document.getElementById('pdfModalLabel').textContent = title;
-            document.getElementById('pdfDirectLink').href = src;
-            document.getElementById('pdfDownloadLink').href = src;
-            new bootstrap.Modal(document.getElementById('pdfModal')).show();
-        }
+        <article class="resource-item" data-search="3d printable model mechanics/kubibasic/sensorholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">26.3 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBasic/SensorHolder.stl">mechanics/KubiBasic/SensorHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBasic/SensorHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBasic/SensorHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-        // Función para alternar carpetas
-        function toggleFolder(element) {
-            const content = element.nextElementSibling;
-            const icon = element.querySelector('.folder-toggle');
-            
-            if (content.style.display === 'none') {
-                content.style.display = 'block';
-                icon.classList.remove('bi-chevron-right');
-                icon.classList.add('bi-chevron-down');
-            } else {
-                content.style.display = 'none';
-                icon.classList.remove('bi-chevron-down');
-                icon.classList.add('bi-chevron-right');
-            }
-        }
+        <article class="resource-item" data-search="3d printable model mechanics/kubibuzzer/batteryholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">33.1 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBuzzer/BatteryHolder.stl">mechanics/KubiBuzzer/BatteryHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBuzzer/BatteryHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBuzzer/BatteryHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-        // Función para abrir archivo en nueva pestaña
-        function openInNewTab(url) {
-            window.open(url, '_blank');
-        }
+        <article class="resource-item" data-search="3d printable model mechanics/kubibuzzer/displayholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">140.7 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBuzzer/DisplayHolder.stl">mechanics/KubiBuzzer/DisplayHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBuzzer/DisplayHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBuzzer/DisplayHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
 
-        // Manejar clicks con Ctrl para abrir en nueva pestaña
-        document.addEventListener('click', function(e) {
-            if (e.ctrlKey || e.metaKey) {
-                const link = e.target.closest('a[onclick*="previewImage"]');
-                if (link) {
-                    e.preventDefault();
-                    const src = link.getAttribute('onclick').match(/'([^']+)'/)[1];
-                    window.open(src, '_blank');
-                }
-            }
+        <article class="resource-item" data-search="3d printable model mechanics/kubibuzzer/sensorholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">47.7 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiBuzzer/SensorHolder.stl">mechanics/KubiBuzzer/SensorHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiBuzzer/SensorHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiBuzzer/SensorHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/kubirtc/batteryholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">33.1 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiRTC/BatteryHolder.stl">mechanics/KubiRTC/BatteryHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiRTC/BatteryHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiRTC/BatteryHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/kubirtc/displayholder.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">140.7 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiRTC/DisplayHolder.stl">mechanics/KubiRTC/DisplayHolder.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiRTC/DisplayHolder.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiRTC/DisplayHolder.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/kubirtc/sensorholderrtc.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">38.4 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/KubiRTC/SensorHolderRTC.stl">mechanics/KubiRTC/SensorHolderRTC.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/KubiRTC/SensorHolderRTC.stl">Copy link</button>
+            <a class="button" href="mechanics/KubiRTC/SensorHolderRTC.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/mainbody/back.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">281.1 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/MainBody/Back.stl">mechanics/MainBody/Back.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/MainBody/Back.stl">Copy link</button>
+            <a class="button" href="mechanics/MainBody/Back.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/mainbody/front.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">597.1 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/MainBody/Front.stl">mechanics/MainBody/Front.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/MainBody/Front.stl">Copy link</button>
+            <a class="button" href="mechanics/MainBody/Front.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="3d printable model mechanics/mainbody/mergepiece.stl stl mesh model">
+          <div class="file-meta">
+            <strong class="file-type">STL</strong>
+            <span class="file-size">28.2 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>3D Printable Model</h3>
+            <p>STL mesh model</p>
+            <code title="mechanics/MainBody/MergePiece.stl">mechanics/MainBody/MergePiece.stl</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/MainBody/MergePiece.stl">Copy link</button>
+            <a class="button" href="mechanics/MainBody/MergePiece.stl" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="resource-section">
+        <div class="section-heading">
+          <h2>Other resources</h2>
+          <span>4 files</span>
+        </div>
+        <div class="resource-list">
+        <article class="resource-item" data-search=".gitkeep mechanics/.gitkeep hardware resource">
+          <div class="file-meta">
+            <strong class="file-type">FILE</strong>
+            <span class="file-size">0 B</span>
+          </div>
+          <div class="resource-details">
+            <h3>.Gitkeep</h3>
+            <p>Hardware resource</p>
+            <code title="mechanics/.gitkeep">mechanics/.gitkeep</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="mechanics/.gitkeep">Copy link</button>
+            <a class="button" href="mechanics/.gitkeep" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="ar4606 unit pulsar nano c6 esp32c6 resources/ar4606_unit_pulsar_nano_c6_esp32c6.jpg hardware resource">
+          <div class="file-meta">
+            <strong class="file-type">JPG</strong>
+            <span class="file-size">84.5 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Ar4606 Unit Pulsar Nano C6 Esp32C6</h3>
+            <p>Hardware resource</p>
+            <code title="resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg">resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg">Copy link</button>
+            <a class="button" href="resources/AR4606_UNIT_Pulsar_Nano_C6_ESP32C6.jpg" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="hardware readme readme.md hardware overview and source notes">
+          <div class="file-meta">
+            <strong class="file-type">MD</strong>
+            <span class="file-size">2.2 KB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Hardware README</h3>
+            <p>Hardware overview and source notes</p>
+            <code title="README.md">README.md</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="README.md">Copy link</button>
+            <a class="button" href="README.md" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+
+        <article class="resource-item" data-search="kubi resources/kubi.png hardware resource">
+          <div class="file-meta">
+            <strong class="file-type">PNG</strong>
+            <span class="file-size">1.4 MB</span>
+          </div>
+          <div class="resource-details">
+            <h3>Kubi</h3>
+            <p>Hardware resource</p>
+            <code title="resources/kubi.png">resources/kubi.png</code>
+          </div>
+          <div class="actions">
+            <button class="button primary copy-link" type="button" data-url="resources/kubi.png">Copy link</button>
+            <a class="button" href="resources/kubi.png" target="_blank" rel="noopener">Open file</a>
+          </div>
+        </article>
+        </div>
+      </section>
+    <p id="empty-state" class="empty-state">No resources match your search.</p>
+  </main>
+  <footer>UNIT Electronics hardware resources</footer>
+  <script>
+    const search = document.getElementById('resource-search');
+    const sections = [...document.querySelectorAll('.resource-section')];
+    const emptyState = document.getElementById('empty-state');
+    const copyText = async (text) => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+      }
+    };
+    document.querySelectorAll('.copy-link').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const absoluteUrl = new URL(button.dataset.url, document.baseURI).href;
+        await copyText(absoluteUrl);
+        const originalLabel = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = originalLabel; }, 1600);
+      });
+    });
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visibleCards = 0;
+      sections.forEach((section) => {
+        let sectionCards = 0;
+        section.querySelectorAll('.resource-item').forEach((card) => {
+          const match = card.dataset.search.includes(query);
+          card.hidden = !match;
+          sectionCards += Number(match);
         });
-    </script>
+        section.hidden = sectionCards === 0;
+        visibleCards += sectionCards;
+      });
+      emptyState.style.display = visibleCards ? 'none' : 'block';
+    });
+  </script>
 </body>
 </html>
-    
