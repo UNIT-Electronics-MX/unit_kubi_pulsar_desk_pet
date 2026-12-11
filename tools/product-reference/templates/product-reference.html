@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Pandoc">
+  <title>$title$ — $subtitle$</title>
+  $for(css)$
+  <link rel="stylesheet" href="$css$">
+  $endfor$
+</head>
+<body>
+  <section class="cover">
+    <div class="cover__brand">
+      <img src="assets/unit-logo.png" alt="UNIT Electronics">
+      <span>MANUAL DE REFERENCIA DEL PRODUCTO</span>
+    </div>
+
+    <div class="cover__identity">
+      <p class="cover__eyebrow">MIEMBRO DEL ECOSISTEMA UNIT DEVLAB</p>
+      <h1>$title$</h1>
+      <p class="cover__part">MPN: $mpn$</p>
+      <p class="cover__version">Version $version$</p>
+    </div>
+
+    <div class="cover__visual">
+      <div class="cover__halo"></div>
+      <img
+        src="assets/manual/kubi-hero.png"
+        alt="Kubi Desk Pet ensamblado">
+    </div>
+
+    <div class="cover__summary">
+      <p>
+        Mascota de escritorio modular con UNIT Pulsar ESP32, pantalla OLED con
+        emociones animadas, sensor de movimiento BMI270 y control por Bluetooth.
+      </p>
+      <div class="cover__tags">
+        <span>PULSAR ESP32-C6/H2</span>
+        <span>OLED + BMI270</span>
+        <span>I²C · PWM</span>
+        <span>WEB BLUETOOTH</span>
+      </div>
+    </div>
+
+    <div class="cover__footer">
+      <span>UNIT Electronics® DevLab Ecosystem</span>
+      <span>Fecha del documento $date$</span>
+    </div>
+  </section>
+
+  $if(toc)$
+  <section class="contents-page">
+    <p class="section-kicker">MAPA DEL DOCUMENTO</p>
+    <h1>Contenido</h1>
+    <div class="contents-page__rule"></div>
+    $toc$
+  </section>
+  $endif$
+
+  <article class="product-reference-content">
+    $body$
+  </article>
+</body>
+</html>

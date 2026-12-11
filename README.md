@@ -49,6 +49,22 @@ Main subsystems include:
 | DevLab Ecosystem Modules | Future expansion support |
 
 
+## Mechanical Assembly
+
+The enclosure and internal holders are 3D printed (STL files in [`hardware/mechanics`](hardware/mechanics)). Assembly hardware:
+
+| Fastener | Qty | Use |
+|---|:---:|---|
+| M1.2x4 screw | 2 | Secures the OLED display to the **DisplayHolder** (no plastic melting required) |
+| M2x5 screw | 4 | 2 × BMI270 on the **SensorHolder**, 2 × Pulsar on the **BatteryHolder** |
+
+> **Update (DisplayHolder):** the display is now fastened with two M1.2x4 screws instead of melting printed pins. Reprint `DisplayHolder.stl` if you printed it before this change; all variants (Basic, Buzzer, RTC) now share the same file.
+
+## Documentation
+
+- [Product reference manual (PDF, Spanish)](https://unit-electronics-mx.github.io/unit_kubi_pulsar_desk_pet/hardware/product-reference/unit_product_reference_v_1_1_0_kubi.pdf) — sources in [`tools/product-reference`](tools/product-reference)
+- [Wiki: components, assembly guide and getting started](https://github.com/UNIT-Electronics-MX/unit_kubi_pulsar_desk_pet/wiki)
+
 ## License
 
 All hardware and documentation in this project are licensed under the **MIT License**.  

@@ -11,3 +11,4 @@ software/sphinx/docs
 software/sphinx/pdf
 software/venv
 software/firmware
+build/
